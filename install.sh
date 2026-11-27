@@ -129,6 +129,20 @@ echo "Linking Ghostty config..."
 mkdir -p "$HOME/.config"
 link_dotfile "$PWD/ghostty" "$HOME/.config/ghostty"
 
+echo "Linking Pi global AGENTS.md..."
+mkdir -p "$HOME/.pi/agent"
+PI_AGENTS="$HOME/.pi/agent/AGENTS.md"
+if [ -e "$PI_AGENTS" ] && [ ! -L "$PI_AGENTS" ]; then
+  PI_AGENTS_BACKUP="${PI_AGENTS}_backup"
+  if [ -e "$PI_AGENTS_BACKUP" ]; then
+    echo "Cannot back up existing Pi AGENTS.md: $PI_AGENTS_BACKUP already exists"
+    exit 1
+  fi
+  mv "$PI_AGENTS" "$PI_AGENTS_BACKUP"
+  echo "Backed up existing Pi AGENTS.md to $PI_AGENTS_BACKUP"
+fi
+ln -sfn "$PWD/pi/AGENTS.md" "$PI_AGENTS"
+
 echo "Configuring gitconfig..."
 DOTFILES_GITCONFIG="$PWD/.gitconfig"
 LOCAL_GITCONFIG="$HOME/.gitconfig"
